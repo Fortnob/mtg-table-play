@@ -36,7 +36,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 7;
+const VERSION = 8;
 const PREFIX = 'mtg-table-art-';                 // every cache this app has ever owned
 const NS = PREFIX + 'v1-';
 const PINNED = NS + 'pinned';
@@ -117,7 +117,14 @@ function assetsIn(html, base) {
   return out;
 }
 
-if (typeof module === 'object' && module.exports) module.exports = { shouldHandle, isAppPage, isAppAsset, isAppSound, assetsIn, PINNED_URLS, CARD_BACK, NS, PREFIX, OFF, APP, VERSION };
+/** Of the app's open windows, the one a tapped notification brings forward: one already in view, else the last one
+    used, else any of the worker's own pages; null when none is open (the app is opened anew). */
+function pickClient(list, scope) {
+  const mine = (list || []).filter(c => c && typeof c.url === 'string' && (!scope || c.url.startsWith(scope)));
+  return mine.find(c => c.visibilityState === 'visible') || mine.find(c => c.focused) || mine[mine.length - 1] || null;
+}
+
+if (typeof module === 'object' && module.exports) module.exports = { pickClient, shouldHandle, isAppPage, isAppAsset, isAppSound, assetsIn, PINNED_URLS, CARD_BACK, NS, PREFIX, OFF, APP, VERSION };
 
 if (typeof ServiceWorkerGlobalScope !== 'undefined' && self instanceof ServiceWorkerGlobalScope) {
   let st = null;                    // { gens: [names, oldest first], meta: { name: { n, bytes, approx } }, maxGens }
@@ -508,6 +515,17 @@ if (typeof ServiceWorkerGlobalScope !== 'undefined' && self instanceof ServiceWo
     // connection that hung, or none at all, has had its one try, so the page's fallback comes at once
     event.respondWith(isOff().then(off => (off ? fetch(r) : serve(event)))
       .catch((e) => ((e && e.slow) ? Response.error() : fetch(r))));
+  });
+
+  /* A notification the page raised through this worker (src/10m-alerts.js: an online game waiting on you, a friend's
+     message): tapped, it brings the app's window forward, or opens the app if it was closed. */
+  self.addEventListener('notificationclick', (event) => {
+    try { event.notification.close(); } catch (e) { /* gone already */ }
+    event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      const c = pickClient(list, self.registration.scope);
+      if (c && c.focus) return c.focus().catch(() => null);
+      return self.clients.openWindow ? self.clients.openWindow(self.registration.scope) : null;
+    }).catch(() => null));
   });
 
   self.addEventListener('message', (event) => {
