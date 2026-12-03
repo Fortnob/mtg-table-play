@@ -26,8 +26,9 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap"></noscript>
 <link rel="preconnect" href="https://api.scryfall.com" crossorigin>
 <link rel="preconnect" href="https://cards.scryfall.io" crossorigin>
-<meta name="build" content="9bea8ca4a318">
-<meta name="frames" content="arena-pool.json:f564b2d2c9 costs.json:8cb64896b6 names.json:21c5ecb195 parts.json:c948c26d32 phrases.json:3c4e5cb959">
+<meta name="build" content="f672a9e44a0e">
+<meta name="reader" content="755017184c24">
+<meta name="frames" content="arena-pool.json:f564b2d2c9 costs.json:083f7a75b5 names.json:21c5ecb195 parts.json:708c4a86fb phrases.json:486eb7e887">
 <meta name="sounds" content="bead-1:bc9a01b9 bead-2:c8d482db die-1:05bcdc8d die-2:653db14c place-1:1d421ffe place-2:189b4e68 place-3:cf7d5f55 riffle-1:7caf73b9 shove-1:edc94f8d shove-2:0495f1bc slide-1:5feb1d5e slide-2:38987b11 slide-3:f1fd3e3a slide-4:88d4b524">
 <script>
 (function () {
@@ -52,7 +53,7 @@
   }, true);
 })();
 </script>
-<link rel="stylesheet" href="assets/styles.e5a71f7a.css">
+<link rel="stylesheet" href="assets/styles.39e81bb9.css">
 </head>
 <body>
 <div id="app">
@@ -70,9 +71,16 @@
      (MTG.net.whenPeer, src/09-net.js); the two marks say how it went for anyone asking after it has. -->
 <script id="peerjs" async src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" onload="window.__peerjs='loaded'" onerror="window.__peerjs='failed'"></script>
 
-<script src="assets/00-core.bd0198d3.js"></script>
+<script>
+(function () {
+  var M = window.MTG = window.MTG || {};
+  M.isLoaded = false;
+  M.loaded = new Promise(function (r) { M._laterDone = r; });
+})();
+</script>
+<script src="assets/00-core.7bc3ed03.js"></script>
 <script src="assets/01-audio.ad0f14b6.js"></script>
-<script src="assets/02-scryfall.796e5442.js"></script>
+<script src="assets/02-scryfall.e96bd536.js"></script>
 <script src="assets/02a-carddb.fcd2c78a.js"></script>
 <script src="assets/02b-cardlang.0ffaec5e.js"></script>
 <script src="assets/02d-oldprints.b8f6f385.js"></script>
@@ -82,25 +90,15 @@
 <script src="assets/02h-spellbooks.16cfa462.js"></script>
 <script src="assets/18-scripts.82cd9c7d.js"></script>
 <script src="assets/19-cardlib.04ef5c9a.js"></script>
-<script src="assets/03-oracle.dff5e59f.js"></script>
-<script src="assets/03a-customcards.4bfb44e0.js"></script>
-<script src="assets/03b-phrasebook.091f2298.js"></script>
-<script src="assets/03c-cardparts.e082f573.js"></script>
+<script src="assets/03a-customcards.d1d326fd.js"></script>
 <script src="assets/04-formats.4232fab1.js"></script>
 <script src="assets/05-decklist.b760d71b.js"></script>
 <script src="assets/05a-decklink.6688ae7e.js"></script>
-<script src="assets/06-rules.ec8e2312.js"></script>
-<script src="assets/06a-choice.a720395a.js"></script>
-<script src="assets/06b-events.ecef2912.js"></script>
-<script src="assets/06c-replay.ac6b047a.js"></script>
-<script src="assets/06d-sim.663e7bff.js"></script>
 <script src="assets/06e-clock.84c51da8.js"></script>
-<script src="assets/06f-planechase.940ee8f5.js"></script>
-<script src="assets/06g-archenemy.f4c02aba.js"></script>
 <script src="assets/07-draft.c4e9b655.js"></script>
 <script src="assets/07b-sealed.3ae79801.js"></script>
 <script src="assets/07c-jumpstart.b02f70db.js"></script>
-<script src="assets/08-bots.8f0e3eaa.js"></script>
+<script src="assets/08-bots.65afa5a0.js"></script>
 <script src="assets/20-starters.361d0e56.js"></script>
 <script src="assets/09-net.79452ba5.js"></script>
 <script src="assets/09b-sync.e2405872.js"></script>
@@ -110,12 +108,6 @@
 <script src="assets/09f-tourney.a58c6dc3.js"></script>
 <script src="assets/09g-watch.6bf6f6ad.js"></script>
 <script src="assets/09h-host.f4dbbc33.js"></script>
-<script src="assets/15-combos.37542741.js"></script>
-<script src="assets/15a-brackets.bfa6bcee.js"></script>
-<script src="assets/15b-themes.52b83b2a.js"></script>
-<script src="assets/16-advisor.8026f14a.js"></script>
-<script src="assets/16b-recommander.bfd4f0e9.js"></script>
-<script src="assets/16a-playtest.729d3e82.js"></script>
 <script src="assets/10-ui-core.2b7effa6.js"></script>
 <script src="assets/10k-facefocus.5c4353f9.js"></script>
 <script src="assets/10l-ui-format.b758f7af.js"></script>
@@ -137,30 +129,31 @@
 <script src="assets/10m-alerts.0243347e.js"></script>
 <script src="assets/10h-ui-history.72fd6dd3.js"></script>
 <script src="assets/10h-ui-trade.a657f1b4.js"></script>
-<script src="assets/10i-ui-tourney.9956e615.js"></script>
-<script src="assets/11-ui-deck.9809e3a9.js"></script>
+<script src="assets/11-ui-deck.577f9813.js"></script>
 <script src="assets/11b-ui-playtest.87ac8f98.js"></script>
 <script src="assets/11c-ui-decklink.db689ee0.js"></script>
 <script src="assets/11d-ui-planar.f92972c1.js"></script>
-<script src="assets/11e-ui-customcards.c4e10b01.js"></script>
 <script src="assets/11f-cardframe.89baea86.js"></script>
-<script src="assets/12-ui-table.18bcd087.js"></script>
-<script src="assets/12b-ui-table-fx.2638de96.js"></script>
-<script src="assets/12c-ui-table-ask.7ddf4dd3.js"></script>
-<script src="assets/12d-ui-replay.f2c33f16.js"></script>
-<script src="assets/12e-ui-coach.ee324bf7.js"></script>
-<script src="assets/12f-ui-feel.64573a44.js"></script>
-<script src="assets/12g-ui-clock.2f421878.js"></script>
-<script src="assets/12g-ui-table-access.9acd9985.js"></script>
-<script src="assets/12i-ui-keywords.eef2f744.js"></script>
-<script src="assets/12h-ui-rematch.9cd56df0.js"></script>
-<script src="assets/12m-ui-share.1d1786e3.js"></script>
-<script src="assets/12k-ui-planechase.cf1f4399.js"></script>
-<script src="assets/12l-ui-badges.da85791c.js"></script>
-<script src="assets/13-ui-draft.03849ac6.js"></script>
 <script src="assets/13b-ui-sealed.9ad71707.js"></script>
-<script src="assets/17-ui-advisor.5d056f4b.js"></script>
-<script src="assets/14-app.00dfd918.js"></script>
+<script src="assets/14-app.e25b300c.js"></script>
 <script src="assets/14b-lessons.89bcb5b3.js"></script>
+<template id="later"><script src="assets/03-oracle.69829627.js"></script><script src="assets/03b-phrasebook.091f2298.js"></script><script src="assets/03c-cardparts.e082f573.js"></script><script src="assets/06-rules.c024cf20.js"></script><script src="assets/06a-choice.a720395a.js"></script><script src="assets/06b-events.ecef2912.js"></script><script src="assets/06c-replay.ac6b047a.js"></script><script src="assets/06d-sim.663e7bff.js"></script><script src="assets/06f-planechase.940ee8f5.js"></script><script src="assets/06g-archenemy.f4c02aba.js"></script><script src="assets/15-combos.37542741.js"></script><script src="assets/15a-brackets.bfa6bcee.js"></script><script src="assets/15b-themes.52b83b2a.js"></script><script src="assets/16-advisor.8026f14a.js"></script><script src="assets/16b-recommander.bfd4f0e9.js"></script><script src="assets/16a-playtest.729d3e82.js"></script><script src="assets/10i-ui-tourney.9956e615.js"></script><script src="assets/11e-ui-customcards.c4e10b01.js"></script><script src="assets/12-ui-table.18bcd087.js"></script><script src="assets/12b-ui-table-fx.2638de96.js"></script><script src="assets/12c-ui-table-ask.7ddf4dd3.js"></script><script src="assets/12d-ui-replay.f2c33f16.js"></script><script src="assets/12e-ui-coach.ee324bf7.js"></script><script src="assets/12f-ui-feel.64573a44.js"></script><script src="assets/12g-ui-clock.2f421878.js"></script><script src="assets/12g-ui-table-access.9acd9985.js"></script><script src="assets/12i-ui-keywords.eef2f744.js"></script><script src="assets/12h-ui-rematch.9cd56df0.js"></script><script src="assets/12m-ui-share.1d1786e3.js"></script><script src="assets/12k-ui-planechase.cf1f4399.js"></script><script src="assets/12l-ui-badges.da85791c.js"></script><script src="assets/13-ui-draft.03849ac6.js"></script><script src="assets/17-ui-advisor.5d056f4b.js"></script></template>
+<script>
+(function () {
+  var M = window.MTG, t = document.getElementById('later');
+  var list = t && t.content ? Array.prototype.map.call(t.content.querySelectorAll('script'), function (s) { return s.getAttribute('src'); }) : [];
+  var left = list.length;
+  var done = function () { M.isLoaded = true; M._laterDone(); if (M.bus) M.bus.emit('app:loaded'); };
+  M.loadProgress = function () { return list.length ? 1 - left / list.length : 1; };
+  if (!left) return done();
+  list.forEach(function (src) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.async = false;
+    s.onload = function () { if (!--left) done(); };
+    document.body.appendChild(s);
+  });
+})();
+</script>
 </body>
 </html>
