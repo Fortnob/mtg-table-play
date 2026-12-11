@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · MTG Table</title>
+<meta name="description" content="What MTG Table keeps, where, why, for how long, and how to delete it.">
+<link rel="icon" href="icons/icon-192.png">
+<script>
+  // the theme chosen in the app's Options, if there is one; otherwise the system's (tools/build.py copies this page as it is)
+  try { var t = (JSON.parse(localStorage.getItem('mtgtable.settings.v1') || '{}') || {}).theme; if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { /* the system's */ }
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0f16; --panel: #141922; --ink: #ece6d6; --ink-2: #b9b2a2; --line: rgba(212,175,71,.24); --accent: #d4af47; --link: #f0cf72;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { color-scheme: light; --bg: #ece8de; --panel: #fbf9f4; --ink: #221d14; --ink-2: #5b5240; --line: rgba(154,119,21,.28); --accent: #9a7715; --link: #7a5c0c; }
+  }
+  :root[data-theme="light"] { color-scheme: light; --bg: #ece8de; --panel: #fbf9f4; --ink: #221d14; --ink-2: #5b5240; --line: rgba(154,119,21,.28); --accent: #9a7715; --link: #7a5c0c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1, h2 { font-family: Spectral, Georgia, "Times New Roman", serif; font-weight: 600; line-height: 1.25; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  h2 { font-size: 1.3rem; margin: 36px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--accent); }
+  p, li { color: var(--ink); }
+  .dim { color: var(--ink-2); }
+  a { color: var(--link); }
+  ul { padding-left: 1.2em; }
+  li { margin: 6px 0; }
+  .short { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 20px; margin: 20px 0; }
+  .back { display: inline-block; margin-bottom: 20px; }
+  code { font-size: .92em; }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">&larr; Back to MTG Table</a>
+<h1>Privacy policy</h1>
+<p class="dim">MTG Table, at fortnob.github.io/mtg-table-play. Last changed 11 December 2026.</p>
+
+<div class="short">
+<p><b>In short.</b> Without signing in, everything you do stays in this browser. Signing in with Google is only for
+playing on more than one device, and you never have to do it. If you do, the game's server keeps your collection,
+progress and decks. Of you, it keeps only a scrambled form of your Google account number: no name, no e-mail and no
+picture from Google. You can delete all of it from Options at any time. The game has no ads and no analytics, and
+sells nothing about you to anyone.</p>
+</div>
+
+<h2>Without signing in</h2>
+<p>Your collection, decks, progress, options, friends and saved games are kept in this browser's own storage on your
+device. The game sets no cookies. Nothing of yours is sent to a server of the game's.</p>
+<p>The page does ask other services for what it needs to work. Each of them sees your device's IP address and what
+was asked for, under its own privacy policy:</p>
+<ul>
+  <li><b>Scryfall</b> (scryfall.com): card details, card pictures and set symbols. Each request names the card or set it is for.</li>
+  <li><b>Google Fonts</b> (fonts.googleapis.com, fonts.gstatic.com): the page's typefaces.</li>
+  <li><b>cdnjs</b> (cdnjs.cloudflare.com): the PeerJS library used for playing online. It is downloaded only; nothing of yours is sent.</li>
+  <li><b>Playing with someone online.</b> PeerJS's public server introduces your device to the other player's device.
+    It is told the game's code for each device, and the friend code if you use friends. Public STUN servers (Google's and
+    Twilio's) help the two devices find a way to reach each other. After that, the game goes directly between the two devices,
+    encrypted, and each device learns the other's IP address. If you add a relay (TURN) server of your own in Options, it is used as well.</li>
+  <li><b>The deck builder's suggestions</b>, while you build a deck with them open. The card names of the deck are sent to
+    Commander Spellbook (to find combos). For a Commander deck, they also go to EDHREC (the commander's name) or to Recommander
+    (the deck list, sent through a small relay), whichever you choose in Options.</li>
+  <li><b>MTGJSON</b> (mtgjson.com): lists of what is in some products. These are downloads only.</li>
+  <li><b>jsDelivr</b> (cdn.jsdelivr.net): code for finding the faces in a picture when you crop art for a card you made. It is
+    downloaded only. The picture itself is looked at on your device and is not sent anywhere.</li>
+</ul>
+
+<h2>Signing in (only if you choose to)</h2>
+<p>Signing in keeps your collection the same on every device. It is offered in Options and is never required.</p>
+<p><b>What Google tells the game.</b> Google signs you in, and the game never sees your password. Google's answer also
+holds your name, e-mail address and picture, but the server ignores them. It keeps only your Google account number, and
+even that only as a keyed hash: a scrambled form that the stored data alone cannot turn back into the number.</p>
+<p><b>What the server keeps for your account.</b></p>
+<ul>
+  <li>Your collection: the cards you own, your Shards, wildcards, unopened packs, sleeves, frames and other things you have earned or bought in the game.</li>
+  <li>Your progress: achievements, quests, ladders, stats and titles.</li>
+  <li>A ledger of every change to what you own: what changed and when. This is how trades and rewards are kept fair.</li>
+  <li>Trades with other players: what each side offered and how the trade ended. It also keeps the one-time invites used to start trades, which last a few minutes. The other player never learns your account number.</li>
+  <li>Online games you report for a reward: the game's id, whether you won and when.</li>
+  <li>Your documents: decks, cubes, the cards you made with their sets and pictures, your wishlist, your token art and custom sleeve.
+    It also keeps the options that are the same on all your devices, which include your display name and profile picture if you set them.
+    Options that belong to one device (sound, screen size and the like) and your friend code are not sent.</li>
+  <li>The record of your newest 300 games: when they were played, the decks, how they went, and the names your opponents used at the table.</li>
+</ul>
+<p>Your device keeps a session token so you stay signed in. A session ends after 30 days, or when you sign out.</p>
+<p><b>Where.</b> The server is a Cloudflare Worker, and the data is in a Cloudflare D1 database. Cloudflare runs them for
+the game, and its network handles each request, so it sees your device's IP address under its own privacy policy. The
+game's server writes no log of its own and keeps no IP address.</p>
+<p><b>Why.</b> The data is kept only to show you the same collection, progress and decks on every device you sign in on, and
+to make sure what anyone owns or trades was really earned. It is not used for anything else, and it is never shared,
+shown to other players or sold.</p>
+<p><b>For how long.</b> Until you delete your account. Signing out does not delete anything. It ends the session on that
+device, and your account stays as it was for the next time you sign in.</p>
+
+<h2>Deleting your account</h2>
+<p>Signed in, open <b>Options</b> and choose <b>Delete my account</b>, then confirm. Everything listed above is removed from
+the server at once and cannot be brought back. Every device signed in to the account is signed out. The device you are on goes
+back to its own collection, as it was before you signed in.</p>
+<p>One thing stays: the keyed hash of your Google account number, with nothing else beside it. It is there so that the welcome
+gifts and the one-time import of a device's collection are given only once. If you sign in again later with the same Google
+account, the account starts empty.</p>
+<p>What is in your browser is yours and stays there. To remove it too, clear this site's data in your browser's settings.</p>
+
+<h2>What the game does not do</h2>
+<ul>
+  <li>No ads, and no advertising or tracking code of any kind.</li>
+  <li>No analytics: the game does not count or record visits, clicks or how you play.</li>
+  <li>No selling or sharing of anything about you.</li>
+  <li>No cookies.</li>
+</ul>
+
+<h2>Changes and questions</h2>
+<p>If what the game keeps changes, this page changes with it, and the date at the top says when.</p>
+<p>Questions: open an issue on the game's GitHub page,
+<a href="https://github.com/Fortnob/mtg-table-play/issues">github.com/Fortnob/mtg-table-play</a>.</p>
+</main>
+</body>
+</html>

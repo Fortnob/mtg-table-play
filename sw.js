@@ -84,6 +84,14 @@ function isAppPage(url, method, mode, scope) {
   return u.origin === s.origin && (u.pathname === s.pathname || u.pathname === s.pathname + 'index.html');
 }
 
+/** Whether a request is for the privacy policy beside the page (privacy.html): kept, so it opens without a connection too. */
+function isPrivacyPage(url, method, scope) {
+  if (method !== 'GET') return false;
+  let u, s;
+  try { u = new URL(url); s = new URL(scope); } catch (e) { return false; }
+  return u.origin === s.origin && u.pathname === s.pathname + 'privacy.html';
+}
+
 // a file of the app, named for what is in it: assets/06-rules.1a2b3c4d.js
 const ASSET_NAME = /^[\w.-]+\.[0-9a-f]{8}\.(js|css)$/;
 
@@ -124,7 +132,7 @@ function pickClient(list, scope) {
   return mine.find(c => c.visibilityState === 'visible') || mine.find(c => c.focused) || mine[mine.length - 1] || null;
 }
 
-if (typeof module === 'object' && module.exports) module.exports = { pickClient, shouldHandle, isAppPage, isAppAsset, isAppSound, assetsIn, PINNED_URLS, CARD_BACK, NS, PREFIX, OFF, APP, VERSION };
+if (typeof module === 'object' && module.exports) module.exports = { pickClient, shouldHandle, isAppPage, isPrivacyPage, isAppAsset, isAppSound, assetsIn, PINNED_URLS, CARD_BACK, NS, PREFIX, OFF, APP, VERSION };
 
 if (typeof ServiceWorkerGlobalScope !== 'undefined' && self instanceof ServiceWorkerGlobalScope) {
   let st = null;                    // { gens: [names, oldest first], meta: { name: { n, bytes, approx } }, maxGens }
@@ -472,6 +480,25 @@ if (typeof ServiceWorkerGlobalScope !== 'undefined' && self instanceof ServiceWo
     } catch (e) { /* the next page load keeps it */ }
   }
 
+  /* ---- the privacy policy ---- */
+  const privacyKey = () => self.registration.scope + 'privacy.html';
+  /** The network's copy when it answers (and kept), else the copy kept. */
+  async function servePrivacy(event) {
+    try {
+      const res = await fetch(privacyKey(), { cache: 'no-cache', credentials: 'same-origin' });
+      if (goodPage(res)) { const copy = res.clone(); queue(event, async () => { if (!retired) await (await caches.open(APP)).put(privacyKey(), copy); }); return res; }
+      const kept = await caches.match(privacyKey(), { cacheName: APP }).catch(() => null);
+      return kept || res;
+    } catch (e) {
+      const kept = await caches.match(privacyKey(), { cacheName: APP }).catch(() => null);
+      if (kept) return kept;
+      throw e;
+    }
+  }
+  async function precachePrivacy() {
+    try { const res = await fetch(privacyKey(), { credentials: 'same-origin' }); if (goodPage(res) && !retired) await (await caches.open(APP)).put(privacyKey(), res); } catch (e) { /* the first visit keeps it */ }
+  }
+
   async function precachePinned() {
     const c = await caches.open(PINNED);
     await Promise.allSettled(PINNED_URLS.map(async (u) => {
@@ -483,7 +510,7 @@ if (typeof ServiceWorkerGlobalScope !== 'undefined' && self instanceof ServiceWo
 
   self.addEventListener('install', (event) => {
     self.skipWaiting();
-    event.waitUntil(Promise.all([precachePinned().catch(() => {}), precachePage()]));
+    event.waitUntil(Promise.all([precachePinned().catch(() => {}), precachePage(), precachePrivacy()]));
   });
 
   self.addEventListener('activate', (event) => {
@@ -500,6 +527,10 @@ if (typeof ServiceWorkerGlobalScope !== 'undefined' && self instanceof ServiceWo
     if (retired) return;
     if (isAppPage(r.url, r.method, r.mode, self.registration.scope)) {
       event.respondWith(isOff().then(off => (off ? fetch(r) : servePage(event))).catch(() => fetch(r)));
+      return;
+    }
+    if (isPrivacyPage(r.url, r.method, self.registration.scope)) {
+      event.respondWith(isOff().then(off => (off ? fetch(r) : servePrivacy(event))).catch(() => fetch(r)));
       return;
     }
     if (isAppAsset(r.url, r.method, self.registration.scope)) {
