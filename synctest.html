@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MTG Table</title>
+<meta name="description" content="A peer-to-peer Magic: The Gathering table with real cards and art from Scryfall.">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1115'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23c9a227' font-family='Georgia,serif'%3EM%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f0ea" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MTG Table">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- If these do not load the stacks in style.css fall back gracefully. Asked for as a print stylesheet and switched on
+     once it has arrived, so the page never waits on Google to draw: on a poor connection the whole app, kept on the device
+     or not, stayed blank until this answered (it says display=swap, so the words were already drawn in the fallback until
+     each font came). Without scripts, the plain link. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap" media="print" onload="this.onload=null;this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap"></noscript>
+<link rel="preconnect" href="https://api.scryfall.com" crossorigin>
+<link rel="preconnect" href="https://cards.scryfall.io" crossorigin>
+<meta name="build" content="051a69378160">
+<meta name="reader" content="6668bf4578f7">
+<meta name="frames" content="arena-pool.json:3abc6821e0 cooccur.json:0a15a06f2b costs.json:d36f6ca90e defprints.json:f4d6cbd0eb names.json:21c5ecb195 parts.json:f19b19189d phrases.json:47281ec8d3 readings.json:4eb5ffe920">
+<meta name="sounds" content="ask-1:27ea0ee6 back-1:05a5817b bead-1:bc9a01b9 bead-2:c8d482db blade-1:29ba290b blade-2:fea54c7f blade-3:3b165573 bubble-1:e39fb837 bubble-2:9096efdc chime-1:5fb43248 clang-1:8775866d clang-2:0e8d236b click-1:93dc92cb click-2:c5c3c0bf click-3:ee89c7f2 close-1:97dbfb7b coin-1:4536834c confirm-1:dfcb37c0 crumble-1:09a7de93 die-1:05bcdc8d die-2:653db14c dirge-1:27216965 drop-1:b7e12daf drop-2:d932494c error-1:c798498f fanfare-1:46ff4d45 flame-1:353dee20 flame-2:a356b08d gem-1:8b4ca91a gem-2:ccc51f3d gem-3:f46b47b7 gong-1:2e7341a5 hiss-1:9e811571 knock-1:a38fe9f1 knock-2:6e936d7b latch-1:eddf194e latch-2:c0b430c2 magic-1:316e7050 open-1:4536c7a9 page-1:552ca2ac page-2:52690bef ping-1:901e0f37 place-1:1d421ffe place-2:189b4e68 place-3:cf7d5f55 pluck-1:a47e8ad8 pluck-2:038cef74 puff-1:07ddc4b4 riffle-1:7caf73b9 shatter-1:8d331760 shatter-2:576505c6 shatter-3:26be8470 shove-1:edc94f8d shove-2:0495f1bc slash-1:e8e79b5e slash-2:3078108b slide-1:5feb1d5e slide-2:38987b11 slide-3:f1fd3e3a slide-4:88d4b524 spell-1:a02b71fa spell-2:021bbf76 swish-1:698447ad swish-2:c09b54bb swish-3:f674dea8 switch-1:c4307133 thud-1:14efee4f thud-2:7095746c thud-3:4235158f thunder-1:f89073e6 tick-1:c86bc9e8 tick-2:c5e22c72">
+<meta name="robots" content="noindex, nofollow">
+<script>window.MTG_SYNC_CONFIG=Object.freeze({"server":"https://mtg-table-sync.mtgtable.workers.dev","clientId":"206258442179-j4q8j5k9eqt229lm6a2c8kjejcs4p84a.apps.googleusercontent.com"});</script>
+<script>
+(function () {
+  var K = 'mtgtable.loadRetry';
+  window.addEventListener('error', function (e) {
+    var t = e && e.target;
+    if (!t || !t.tagName || !/^(SCRIPT|LINK)$/.test(t.tagName) || !/\/assets\//.test(t.src || t.href || '')) return;
+    var last = 0;
+    try { last = +sessionStorage.getItem(K) || 0; } catch (x) {}
+    if (Date.now() - last > 60000) {
+      try { sessionStorage.setItem(K, String(Date.now())); } catch (x) {}
+      location.reload();
+      return;
+    }
+    if (document.getElementById('load-failed')) return;
+    var p = document.createElement('p');
+    p.id = 'load-failed';
+    p.setAttribute('role', 'alert');
+    p.style.cssText = 'position:fixed;inset:auto 16px calc(16px + env(safe-area-inset-bottom, 0px));margin:0;padding:12px 16px;border-radius:8px;background:#2a1d1d;color:#f3e7e7;font:15px/1.4 system-ui,sans-serif;z-index:99999';
+    p.textContent = 'MTG Table could not finish loading. Check the connection, then reload.';
+    (document.body || document.documentElement).appendChild(p);
+  }, true);
+})();
+</script>
+<link rel="stylesheet" href="assets/styles.a736ee3b.css">
+</head>
+<body>
+<div id="app">
+  <div style="display:grid;place-items:center;height:100vh;color:#6f7c8d;font-family:system-ui">
+    <div style="text-align:center">
+      <div style="font-family:Georgia,serif;font-size:30px;color:#c9a227;margin-bottom:8px">MTG Table</div>
+      <div>Loading…</div>
+    </div>
+  </div>
+</div>
+<div id="toasts"></div>
+
+<!-- WebRTC signalling helper. If it cannot load, solo and bot games still work. It loads beside the page (async), not
+     ahead of it: a slow cdnjs used to hold every script of the app's behind it. Who needs it waits for it
+     (MTG.net.whenPeer, src/09-net.js); the two marks say how it went for anyone asking after it has. -->
+<script id="peerjs" async src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" onload="window.__peerjs='loaded'" onerror="window.__peerjs='failed'"></script>
+
+<script>
+(function () {
+  var M = window.MTG = window.MTG || {};
+  M.isLoaded = false;
+  M.loaded = new Promise(function (r) { M._laterDone = r; });
+})();
+</script>
+<script src="assets/00-core.fabcf0ed.js"></script>
+<script src="assets/01-audio.1ec3a4f8.js"></script>
+<script src="assets/02-scryfall.6bb1f7fc.js"></script>
+<script src="assets/02a-carddb.fcd2c78a.js"></script>
+<script src="assets/02b-cardlang.0ffaec5e.js"></script>
+<script src="assets/02e-tokenart.f586a316.js"></script>
+<script src="assets/02e1-markerart.2004d29a.js"></script>
+<script src="assets/02i-firstprints.37449683.js"></script>
+<script src="assets/04-formats.e6b3bc8e.js"></script>
+<script src="assets/02k-prints.193e3aab.js"></script>
+<script src="assets/05b-deckwarn.e3f8c16b.js"></script>
+<script src="assets/05a-decklink.d23d4f6f.js"></script>
+<script src="assets/06e-clock.84c51da8.js"></script>
+<script src="assets/07a-boosters.b87c19a5.js"></script>
+<script src="assets/07d-bundles.132ad531.js"></script>
+<script src="assets/07f-deal.fc304a5b.js"></script>
+<script src="assets/07b-sealed.3328fc3e.js"></script>
+<script src="assets/08a-ladder.549d776a.js"></script>
+<script src="assets/20-starters.b17c89ac.js"></script>
+<script src="assets/09-net.79452ba5.js"></script>
+<script src="assets/09b-sync.c00cd5af.js"></script>
+<script src="assets/09c-friends.2ba8632d.js"></script>
+<script src="assets/09d-trade.7b6f3886.js"></script>
+<script src="assets/09e-move.b4cc7ed1.js"></script>
+<script src="assets/09i-attach.b8e2dcc6.js"></script>
+<script src="assets/09j-docsync.f7ad32f1.js"></script>
+<script src="assets/09k-account.c8448971.js"></script>
+<script src="assets/10-ui-core.b25a5f61.js"></script>
+<script src="assets/10l-ui-format.b758f7af.js"></script>
+<script src="assets/10n-ui-deckstrength.a07ce2cd.js"></script>
+<script src="assets/10j-artfocus.1ed77960.js"></script>
+<script src="assets/10a-glossary.a7d8c384.js"></script>
+<script src="assets/10a1-kwicons.0b5be429.js"></script>
+<script src="assets/10b-ui-avatar.2b67a65e.js"></script>
+<script src="assets/10b5-ledger-economy.0f553531.js"></script>
+<script src="assets/10b6-ledger-progress.47b768f7.js"></script>
+<script src="assets/10b7-ledger.cb0a8614.js"></script>
+<script src="assets/10b9-docs-server.1c7d9eb8.js"></script>
+<script src="assets/10c-economy.495cf6fd.js"></script>
+<script src="assets/10d0-packart.d8f347a1.js"></script>
+<script src="assets/10d1-packfocus.a0db9d12.js"></script>
+<script src="assets/10d2-packchoice.7823839d.js"></script>
+<script src="assets/10d3-packvalue.e7a38164.js"></script>
+<script src="assets/10d-ui-store.d9d5b4a8.js"></script>
+<script src="assets/10e-progress.9894badf.js"></script>
+<script src="assets/10f-ui-progress.f2ce2cbd.js"></script>
+<script src="assets/10g-history.5ae628ba.js"></script>
+<script src="assets/10g-rulings.e589c960.js"></script>
+<script src="assets/10g-ui-social.41e3e4d2.js"></script>
+<script src="assets/10m-alerts.0243347e.js"></script>
+<script src="assets/10n-ui-account.3c88f307.js"></script>
+<script src="assets/10n-ui-searchmemory.578f3bed.js"></script>
+<script src="assets/10h-ui-history.72fd6dd3.js"></script>
+<script src="assets/11a-decks.e3ec11e8.js"></script>
+<script src="assets/11b-ui-playtest.87ac8f98.js"></script>
+<script src="assets/11c-ui-decklink.db689ee0.js"></script>
+<script src="assets/11d-ui-planar.f92972c1.js"></script>
+<script src="assets/14-app.bf30f81f.js"></script>
+<template id="later"><link rel="stylesheet" href="assets/styles-late.7a8f21de.css"><script src="assets/02d-oldprints.b8f6f385.js"></script><script src="assets/02f-planes.5acc6015.js"></script><script src="assets/02g-schemes.a54b618d.js"></script><script src="assets/02h-spellbooks.16cfa462.js"></script><script src="assets/02j-nlcnames.a77bf19a.js"></script><script src="assets/18-scripts.82cd9c7d.js"></script><script src="assets/19-cardlib.04ef5c9a.js"></script><script src="assets/03-oracle.7cded21f.js"></script><script src="assets/03a-customcards.3f1f672c.js"></script><script src="assets/03b-phrasebook.091f2298.js"></script><script src="assets/03c-cardparts.45622675.js"></script><script src="assets/05-decklist.b283257b.js"></script><script src="assets/06-rules.6335d3c5.js"></script><script src="assets/06a-choice.a720395a.js"></script><script src="assets/06b-events.cf06f4eb.js"></script><script src="assets/06c-replay.726fbea7.js"></script><script src="assets/06d-sim.663e7bff.js"></script><script src="assets/06f-planechase.940ee8f5.js"></script><script src="assets/06g-archenemy.f4c02aba.js"></script><script src="assets/07-draft.40c269ae.js"></script><script src="assets/07c-jumpstart.d80da7bc.js"></script><script src="assets/08-bots.30b8f470.js"></script><script src="assets/09f-tourney.bee1ec11.js"></script><script src="assets/09g-watch.6bf6f6ad.js"></script><script src="assets/09h-host.c5678236.js"></script><script src="assets/15-combos.37542741.js"></script><script src="assets/15a-brackets.bfa6bcee.js"></script><script src="assets/15b-themes.52b83b2a.js"></script><script src="assets/16-advisor.54066acd.js"></script><script src="assets/16b-recommander.bfd4f0e9.js"></script><script src="assets/16a-playtest.729d3e82.js"></script><script src="assets/16c-suggest.ec83bca7.js"></script><script src="assets/16d-categories.db27fd75.js"></script><script src="assets/10k-facefocus.5c4353f9.js"></script><script src="assets/10b8-ledger-server.4c1f7a01.js"></script><script src="assets/10d4-precons.040af928.js"></script><script src="assets/10h-ui-trade.ace204b9.js"></script><script src="assets/10i-ui-tourney.9956e615.js"></script><script src="assets/11-ui-deck.2b8269b7.js"></script><script src="assets/11e-ui-customcards.f013ca32.js"></script><script src="assets/11f-cardframe.89baea86.js"></script><script src="assets/11g-ui-deckview.47091589.js"></script><script src="assets/12-ui-table.077d8e63.js"></script><script src="assets/12b-ui-table-fx.4aa8687d.js"></script><script src="assets/12c-ui-table-ask.51322813.js"></script><script src="assets/12d-ui-replay.f2c33f16.js"></script><script src="assets/12e-ui-coach.0deee1b0.js"></script><script src="assets/12f-ui-feel.7f4fe0ab.js"></script><script src="assets/12g-ui-clock.2ab50772.js"></script><script src="assets/12g-ui-table-access.c09718f6.js"></script><script src="assets/12i-ui-keywords.8d444025.js"></script><script src="assets/12h-ui-rematch.84fc44d5.js"></script><script src="assets/12m-ui-share.1d1786e3.js"></script><script src="assets/12k-ui-planechase.d406aaf0.js"></script><script src="assets/12l-ui-badges.cd363728.js"></script><script src="assets/12n-ui-forecast.911b6b9f.js"></script><script src="assets/12o-ui-payment.4f8502c7.js"></script><script src="assets/12p-ui-passuntil.df4b0e09.js"></script><script src="assets/12q-ui-recap.d45f437a.js"></script><script src="assets/12r-ui-lifehistory.9a35827d.js"></script><script src="assets/12s-ui-danger.0f982bff.js"></script><script src="assets/12t-ui-seatstats.b2bc9cb5.js"></script><script src="assets/12u-ui-pileall.f3bc2fd2.js"></script><script src="assets/12v-ui-targets.32ed0c2c.js"></script><script src="assets/12w-ui-combatrows.8272853d.js"></script><script src="assets/13-ui-draft.3450c1bd.js"></script><script src="assets/13b-ui-sealed.7773f25a.js"></script><script src="assets/17-ui-advisor.09528926.js"></script><script src="assets/17b-ui-deckwarn.c6746f43.js"></script><script src="assets/14b-lessons.58662a10.js"></script></template>
+<script>
+(function () {
+  var M = window.MTG, t = document.getElementById('later');
+  var list = t && t.content ? Array.prototype.map.call(t.content.querySelectorAll('script'), function (s) { return s.getAttribute('src'); }) : [];
+  // (the table's stylesheet, src/styles-later.json: in the head now, and waited for as the scripts are)
+  var sheets = t && t.content ? Array.prototype.map.call(t.content.querySelectorAll('link[rel="stylesheet"]'), function (l) { return l.getAttribute('href'); }) : [];
+  var left = list.length + sheets.length;
+  var done = function () { M.isLoaded = true; M._laterDone(); if (M.bus) M.bus.emit('app:loaded'); };
+  M.loadProgress = function () { return list.length ? 1 - left / list.length : 1; };
+  if (!left) return done();
+  sheets.forEach(function (href) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = href;
+    // (one that fails is no reason to hold the rest: the table is drawn without it rather than not at all)
+    l.onload = l.onerror = function () { if (!--left) done(); };
+    document.head.appendChild(l);
+  });
+  list.forEach(function (src) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.async = false;
+    s.onload = function () { if (!--left) done(); };
+    document.body.appendChild(s);
+  });
+})();
+</script>
+</body>
+</html>
