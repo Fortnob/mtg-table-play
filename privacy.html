@@ -65,7 +65,8 @@ was asked for, under its own privacy policy:</p>
   <li><b>Scryfall</b> (scryfall.com): card details, card pictures and set symbols. Each request names the card or set it is for.</li>
   <li><b>Google Fonts</b> (fonts.googleapis.com, fonts.gstatic.com): the page's typefaces.</li>
   <li><b>cdnjs</b> (cdnjs.cloudflare.com): the PeerJS library used for playing online. It is downloaded only; nothing of yours is sent.</li>
-  <li><b>Playing with someone online.</b> PeerJS's public server introduces your device to the other player's device.
+  <li><b>Playing with someone online.</b> The game's own server (a Cloudflare Worker), or PeerJS's public server when
+    the game's does not answer, introduces your device to the other player's device. The game's keeps nothing of it.
     It is told the game's code for each device, and the friend code if you use friends. Public STUN servers (Google's and
     Twilio's) help the two devices find a way to reach each other. After that, the game goes directly between the two devices,
     encrypted, and each device learns the other's IP address. When two players cannot connect directly, their game data
