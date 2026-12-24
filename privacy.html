@@ -73,6 +73,14 @@ was asked for, under its own privacy policy:</p>
     passes, encrypted, through Cloudflare's relay (TURN); Cloudflare sees the two addresses and how much was sent, as it
     would for any site it serves. To use the relay, your device asks the game's server for a pass that lasts 12 hours; the
     server keeps nothing of that request, only a count of how many passes it gave out that day. If you add a relay (TURN) server of your own in Options, it is used as well.</li>
+  <li><b>Find a game.</b> While you look for a game against another person, your device stays connected to the game's
+    own server. The server is told the format you chose, the size of table you are looking for and, for a Commander
+    deck, the number of its bracket. It is not told your name, your account or your deck. It sees your IP address, as
+    any site does, and holds it only while you are connected, to limit how many devices on one network can look at once.
+    It keeps no record of who looked or who was seated with whom, only a count of how many devices looked that day.
+    When a table is found, the players' devices are introduced as described above and the game goes directly between
+    them: the other players see your name, your picture and your deck's box, as in any room, and each device learns
+    the others' IP addresses. The server is never told how the game went.</li>
   <li><b>The deck builder's suggestions</b>, while you build a deck with them open. The card names of the deck are sent to
     Commander Spellbook (to find combos). For a Commander deck, they also go to EDHREC (the commander's name) or to Recommander
     (the deck list, sent through a small relay), whichever you choose in Options.</li>
