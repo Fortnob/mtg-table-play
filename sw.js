@@ -15,9 +15,17 @@
    it is, and only a file new to this build is downloaded. Those the kept
    page (and the one before it) no longer name go. The table's few recorded
    sounds (frames/snd-*.mp3, asked for by a hash of what is in them) are
-   kept the same way, so a game opened with no connection still has them.
+   kept the same way, so a game opened with no connection still has them;
+   so are the playmats' pictures (frames/mat-*.webp), each from the first
+   time it is seen.
    Nothing else passes through here: not Scryfall's card data, not
    anything sent.
+
+   One address is made up here and kept nowhere: gallery-video/<a number>, a
+   video of the owner's personal gallery (src/17e-gallery/40-reading.js). The
+   page that shows it has the video unscrambled a part at a time; the worker
+   asks that page for the part the browser wants and hands it on. It learns no
+   key and no file, and never keeps such a byte.
 
    Pictures are kept in "generations" of about 24 MB, at most eight of
    them and never more than a fifth of what the browser allows. When the
@@ -36,7 +44,7 @@
    ============================================================ */
 'use strict';
 
-const VERSION = 8;
+const VERSION = 9;
 const PREFIX = 'mtg-table-art-';                 // every cache this app has ever owned
 const NS = PREFIX + 'v1-';
 const PINNED = NS + 'pinned';
@@ -116,6 +124,26 @@ function isAppSound(url, method, scope) {
   return SOUND_NAME.test(u.pathname.slice(s.pathname.length + 'frames/'.length)) && /^\?v=[0-9a-f]{8}$/.test(u.search);
 }
 
+// a playmat's picture, or the moving part of one, asked for the same way: frames/mat-tide.webp?v=1a2b3c4d (src/10b4-playmats.js)
+const MAT_NAME = /^mat-[\w-]+\.webp$/;
+
+/** Whether a request is one of the playmats' pictures beside the page, named with its version as a sound is. */
+function isAppMat(url, method, scope) {
+  if (method !== 'GET') return false;
+  let u, s;
+  try { u = new URL(url); s = new URL(scope); } catch (e) { return false; }
+  if (u.origin !== s.origin || !u.pathname.startsWith(s.pathname + 'frames/')) return false;
+  return MAT_NAME.test(u.pathname.slice(s.pathname.length + 'frames/'.length)) && /^\?v=[0-9a-f]{8}$/.test(u.search);
+}
+
+/** Whether a request is a video of the personal gallery's, wanted by a <video> of a page of ours; never a page to be opened. */
+function isGalleryVideo(url, method, mode, scope) {
+  if (method !== 'GET' || mode === 'navigate') return false;
+  let u, s;
+  try { u = new URL(url); s = new URL(scope); } catch (e) { return false; }
+  return u.origin === s.origin && !u.search && u.pathname.startsWith(s.pathname) && /^gallery-video\/[0-9a-f]{32}$/.test(u.pathname.slice(s.pathname.length));
+}
+
 /** The addresses of the files a page loads from assets/, read from its HTML. */
 function assetsIn(html, base) {
   const out = [];
@@ -132,7 +160,7 @@ function pickClient(list, scope) {
   return mine.find(c => c.visibilityState === 'visible') || mine.find(c => c.focused) || mine[mine.length - 1] || null;
 }
 
-if (typeof module === 'object' && module.exports) module.exports = { pickClient, shouldHandle, isAppPage, isPrivacyPage, isAppAsset, isAppSound, assetsIn, PINNED_URLS, CARD_BACK, NS, PREFIX, OFF, APP, VERSION };
+if (typeof module === 'object' && module.exports) module.exports = { pickClient, shouldHandle, isAppPage, isPrivacyPage, isAppAsset, isAppSound, isAppMat, isGalleryVideo, assetsIn, PINNED_URLS, CARD_BACK, NS, PREFIX, OFF, APP, VERSION };
 
 if (typeof ServiceWorkerGlobalScope !== 'undefined' && self instanceof ServiceWorkerGlobalScope) {
   let st = null;                    // { gens: [names, oldest first], meta: { name: { n, bytes, approx } }, maxGens }
@@ -426,8 +454,8 @@ if (typeof ServiceWorkerGlobalScope !== 'undefined' && self instanceof ServiceWo
     }
     return res;
   }
-  /** One of the table's recorded sounds: the copy kept here under this version; otherwise the network's, kept in place of any older version of it. */
-  async function serveSound(event) {
+  /** One of the table's recorded sounds, or a playmat's picture: the copy kept here under this version; otherwise the network's, kept in place of any older version of it. */
+  async function serveVersioned(event) {
     const req = event.request;
     const key = req.url.split('#')[0];
     const kept = await caches.match(key, { cacheName: APP }).catch(() => null);
@@ -499,6 +527,42 @@ if (typeof ServiceWorkerGlobalScope !== 'undefined' && self instanceof ServiceWo
     try { const res = await fetch(privacyKey(), { credentials: 'same-origin' }); if (goodPage(res) && !retired) await (await caches.open(APP)).put(privacyKey(), res); } catch (e) { /* the first visit keeps it */ }
   }
 
+  /* ---- a video of the personal gallery's ---- */
+  const ASK_MS = 30000;
+  /** Ask one page for it: its first answer { status, headers } and the line to it, or null: it isn't that page's, or it doesn't answer. */
+  const askPage = (client, name, range) => new Promise((res) => {
+    const ch = new MessageChannel(), t = setTimeout(() => { ch.port1.close(); res(null); }, ASK_MS);
+    ch.port1.onmessage = (e) => { clearTimeout(t); const d = e.data || {}; if (d.status) res({ d, port: ch.port1 }); else { ch.port1.close(); res(null); } };
+    client.postMessage({ type: 'gallery-video', name, range }, [ch.port2]);
+  });
+  async function serveGalleryVideo(event) {
+    const req = event.request, name = new URL(req.url).pathname.split('/').pop(), none = () => new Response('', { status: 404, headers: { 'cache-control': 'no-store' } });
+    // (the page that asks is the page that has it: no other is told of it, but where the browser doesn't say which asked)
+    const one = event.clientId ? await self.clients.get(event.clientId) : null, list = one ? [one] : event.clientId ? [] : await self.clients.matchAll({ type: 'window' });
+    // (the first that has it: a page without the gallery never answers, and must not be waited for)
+    const got = await new Promise((res) => {
+      let left = list.length, had = false;
+      if (!left) res(null);
+      for (const c of list) askPage(c, name, req.headers.get('range') || '').then((v) => { left--; if (v && had) { v.port.postMessage('stop'); v.port.close(); } else if (v) { had = true; res(v); } else if (!left && !had) res(null); });
+    });
+    if (!got) return none();
+    const { d, port } = got, type = /^video\/(mp4|webm)$/.test((d.headers || {})['content-type']) ? d.headers['content-type'] : 'application/octet-stream';
+    const headers = new Headers({ 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "sandbox; default-src 'none'" });
+    for (const k of ['content-length', 'content-range', 'accept-ranges']) if (d.headers[k]) headers.set(k, d.headers[k]);
+    if (![200, 206].includes(d.status)) { port.close(); return new Response('', { status: d.status === 416 ? 416 : 404, headers }); }
+    // (a piece asked for when there is room for it: a video held still fetches nothing more)
+    let next = null;
+    port.onmessage = (e) => { const n = next; next = null; if (n) n(e.data || {}); };
+    const body = new ReadableStream({
+      async pull(c) {
+        const v = await new Promise((r) => { next = r; port.postMessage('more'); });
+        if (v.b) c.enqueue(v.b); else { port.close(); if (v.end) c.close(); else c.error(new Error('gallery')); }
+      },
+      cancel() { port.postMessage('stop'); port.close(); if (next) next({ end: true }); },
+    }, { highWaterMark: 0 });
+    return new Response(body, { status: d.status, headers });
+  }
+
   async function precachePinned() {
     const c = await caches.open(PINNED);
     await Promise.allSettled(PINNED_URLS.map(async (u) => {
@@ -537,8 +601,12 @@ if (typeof ServiceWorkerGlobalScope !== 'undefined' && self instanceof ServiceWo
       event.respondWith(isOff().then(off => (off ? fetch(r) : serveAsset(event))).catch(() => fetch(r)));
       return;
     }
-    if (!r.headers.has('range') && isAppSound(r.url, r.method, self.registration.scope)) {
-      event.respondWith(isOff().then(off => (off ? fetch(r) : serveSound(event))).catch(() => fetch(r)));
+    if (!r.headers.has('range') && (isAppSound(r.url, r.method, self.registration.scope) || isAppMat(r.url, r.method, self.registration.scope))) {
+      event.respondWith(isOff().then(off => (off ? fetch(r) : serveVersioned(event))).catch(() => fetch(r)));
+      return;
+    }
+    if (isGalleryVideo(r.url, r.method, r.mode, self.registration.scope)) {
+      event.respondWith(isOff().then(off => (off ? Response.error() : serveGalleryVideo(event))).catch(() => Response.error()));
       return;
     }
     if (!shouldHandle(r.url, r.method, r.mode, r.headers.has('range'))) return;

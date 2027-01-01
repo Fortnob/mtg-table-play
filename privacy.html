@@ -39,7 +39,7 @@
 <main>
 <a class="back" href="./">&larr; Back to MTG Table</a>
 <h1>Privacy policy</h1>
-<p class="dim">MTG Table, at fortnob.github.io/mtg-table-play. Last changed 15 December 2026.</p>
+<p class="dim">MTG Table, at fortnob.github.io/mtg-table-play. Last changed 31 December 2026.</p>
 
 <div class="short">
 <p><b>In short.</b> Without signing in, everything you do stays in this browser, except the display name you choose: the
@@ -92,7 +92,9 @@ was asked for, under its own privacy policy:</p>
 <h2>Signing in (only if you choose to)</h2>
 <p>Signing in keeps your collection the same on every device. It is offered in Options and is never required.</p>
 <p><b>What Google tells the game.</b> Google signs you in, and the game never sees your password. Google's answer also
-holds your name, e-mail address and picture, but the server ignores them. It keeps only your Google account number, and
+holds your name, e-mail address and picture. The server ignores the name and the picture. It scrambles the e-mail address
+at once, compares the scrambled form with a short list of the game's developers, and keeps nothing of it. The list itself holds
+only scrambled forms, never an address. Of what Google says, the server keeps only your Google account number, and
 even that only as a keyed hash: a scrambled form that the stored data alone cannot turn back into the number.</p>
 <p><b>What the server keeps for your account.</b></p>
 <ul>
@@ -102,21 +104,29 @@ even that only as a keyed hash: a scrambled form that the stored data alone cann
   <li>Trades with other players: what each side offered and how the trade ended. It also keeps the one-time invites used to start trades, which last a few minutes. The other player never learns your account number.</li>
   <li>Online games you report for a reward: the game's id, whether you won and when.</li>
   <li>The packs dealt for a draft, sealed or Jumpstart table you play, and which of their cards each player kept, for twelve hours, so that what is kept was really dealt. Another player at your table is told the table's id, never your account.</li>
-  <li>Your documents: decks, cubes, the cards you made with their sets and pictures, your wishlist, your token art, and the pictures you upload for your custom sleeve (up to 20; one you remove is deleted).
+  <li>Your documents: decks, cubes, the cards you made with their sets and pictures, your wishlist, your token art, and the pictures you upload for your custom sleeve (up to 20) and your own playmat (up to 12); one you remove is deleted.
+    The people you play with, and friends who watch, see the sleeve and the playmat picture you are using.
     It also keeps the options that are the same on all your devices, which include your profile picture if you set one.
     Your display name is kept with your account, the same on every device you sign in on, and no other player can use it.
     You can remove it with <b>Forget my name on the server</b> in Options.
     Options that belong to one device (sound, screen size and the like) and your friend code are not sent.</li>
   <li>Friends tournaments you finished, so that you can look back at them on another device: the tournament's name, format and results, and the names and friend codes of everyone who played in it, yours included. A tournament still being played is not sent. The newest 12 are kept.</li>
   <li>The record of your newest 300 games: when they were played, the decks, how they went, and the names your opponents used at the table.</li>
+  <li>A few numbers for running the game: when your account was made and last did something, how many games, packs and Shards that day, and
+    requests of your device's that the server refused because they did not fit your account. Also when each picture you uploaded arrived.</li>
 </ul>
+<p><b>Who can see it.</b> The game's developers can see what an account keeps on the server: its name, collection, decks, the
+cards and pictures you uploaded, progress and history. They use it to run the game, find faults and stop cheating. They
+cannot see your Google account, your e-mail address or your password. They can take down a picture; the server then keeps a
+fingerprint of that picture, without whose it was, so that it is not sent up again. They can also give an account things in the game,
+and delete an account (see below). What they open and change is written in a log that they can all read.</p>
 <p>Your device keeps a session token so you stay signed in. A session ends after 30 days, or when you sign out.</p>
 <p><b>Where.</b> The server is a Cloudflare Worker, and the data is in a Cloudflare D1 database. Cloudflare runs them for
 the game, and its network handles each request, so it sees your device's IP address under its own privacy policy. The
-game's server writes no log of its own and keeps no IP address.</p>
-<p><b>Why.</b> The data is kept only to show you the same collection, progress and decks on every device you sign in on, and
-to make sure what anyone owns or trades was really earned. It is not used for anything else, and it is never shared,
-shown to other players or sold.</p>
+game's server keeps no IP address and no log of your visits.</p>
+<p><b>Why.</b> The data is kept only to show you the same collection, progress and decks on every device you sign in on,
+to make sure what anyone owns or trades was really earned, and to run the game: to find faults and stop cheating. It is not used for
+anything else, and it is never shared, shown to other players or sold.</p>
 <p><b>For how long.</b> Until you delete your account. Signing out does not delete anything. It ends the session on that
 device, and your account stays as it was for the next time you sign in.</p>
 
@@ -129,15 +139,21 @@ collection. Neither what is sent nor the suggestion is kept by the game; only ho
 <p>Signed in, open <b>Options</b> and choose <b>Delete my account</b>, then confirm. Everything listed above, your display name included, is removed from
 the server at once and cannot be brought back. Every device signed in to the account is signed out. The device you are on goes
 back to its own collection, as it was before you signed in.</p>
-<p>One thing stays: the keyed hash of your Google account number, with nothing else beside it. It is there so that the welcome
+<p>One thing of the account stays: the keyed hash of your Google account number, with nothing else beside it. It is there so that the welcome
 gifts and the one-time import of a device's collection are given only once. If you sign in again later with the same Google
 account, the account starts empty.</p>
+<p>A developer can delete an account too, for instance for cheating or abuse, or because its player asked. The same is removed, in the same
+way, and each device of the account is told that the account was deleted. The developers' log keeps the account's number, when it was, who did it and the
+reason, for up to two years, and not the player's name. It is not a ban: the player can sign in again, and starts with an empty account.</p>
+<p>If a developer gave the account something or took down one of its pictures, their log keeps that line for up to two years, without saying
+whose account it was. A developer who deletes their own account stays in that log by the name the others gave them there.</p>
 <p>What is in your browser is yours and stays there. To remove it too, clear this site's data in your browser's settings.</p>
 
 <h2>What the game does not do</h2>
 <ul>
   <li>No ads, and no advertising or tracking code of any kind.</li>
-  <li>No analytics: the game does not count or record visits, clicks or how you play.</li>
+  <li>No analytics: nothing counts or records your visits or clicks. If you sign in, the server adds up what is done with accounts
+    (games, packs, Shards) for each day, as the list above says. Those daily totals name nobody.</li>
   <li>No selling or sharing of anything about you.</li>
   <li>No cookies.</li>
 </ul>

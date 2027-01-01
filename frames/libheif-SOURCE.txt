@@ -1,0 +1,17 @@
+libheif 1.23.7 with libde265 1.0.15, built for the browser: what opens an iPhone's
+HEIC photo where the browser itself can't (MTG Table, the personal gallery).
+
+The two files beside this one are, unchanged, libheif-wasm/libheif.js and
+libheif-wasm/libheif.wasm of the npm package libheif-js 1.23.7. In their names is the
+beginning of the SHA-1 of what is in them.
+
+Licence   GNU Lesser General Public License, version 3: libheif-LICENSE.txt
+Source    https://github.com/strukturag/libheif          (tag v1.23.7)
+          https://github.com/strukturag/libde265         (tag v1.0.15)
+Built by  https://github.com/catdad-experiments/libheif-emscripten
+Package   https://github.com/catdad-experiments/libheif-js
+          https://www.npmjs.com/package/libheif-js/v/1.23.7
+
+They are files of their own, fetched only when such a photo has to be shown. To use
+another build of the library, put its two files in their place under src/frames/ and
+their names into src/17e-gallery/65-heic.js.
